@@ -1,4 +1,4 @@
-Required Notice: Copyright 2026 Chase Hughes (https://github.com/chasewhughes/nightdesk)
+Required Notice: Copyright 2026 Chase Hughes (https://github.com/marketing-desk/nightdesk)
 
 # PolyForm Noncommercial License 1.0.0
 

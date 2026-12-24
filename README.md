@@ -90,4 +90,4 @@ Alpha. Planning, fact checking, pictures and video work today. Posting is built 
 
 ## Licence
 
-Free for any noncommercial use, under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Running a business's accounts with it is commercial use. For that, [open an issue](https://github.com/chasewhughes/nightdesk/issues) and ask.
+Free for any noncommercial use, under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Running a business's accounts with it is commercial use. For that, [open an issue](https://github.com/marketing-desk/nightdesk/issues) and ask.
