@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightdesk: plans, writes and makes your social posts</title>
+<meta name="description" content="Runs social accounts on any subject. It writes the week's posts, looks up every fact in them, makes the pictures and video, and holds each one until you approve it.">
+<link rel="canonical" href="https://nightdesk-social.vercel.app/">
+<link rel="icon" href="assets/icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#0d1524">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nightdesk">
+<meta property="og:url" content="https://nightdesk-social.vercel.app/">
+<meta property="og:title" content="Nightdesk">
+<meta property="og:description" content="Plans, writes and makes your social posts. You approve every one.">
+<meta property="og:image" content="https://nightdesk-social.vercel.app/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nightdesk, on a dark blue desk with a phone, four printed photos, a pencil, a small tripod and a coffee.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/lf800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:LF;font-weight:400;src:url(assets/lf430.woff2) format("woff2");font-display:swap}
+@font-face{font-family:LF;font-weight:800;src:url(assets/lf800.woff2) format("woff2");font-display:swap}
+:root{--bg:#fff;--ink:#15161a;--soft:#54575f;--line:#d9dade;--accent:#24428f;--code:#f4f4f5;--edge:clamp(22px,5vw,120px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#f1f1f3;--soft:#a9acb5;--line:#30363d;--accent:#9db4f5;--code:#161b22}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 LF,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:.86em}
+
+.desk{position:relative;background:#0d1524;color:#fff;height:clamp(440px,42vw,860px);overflow:hidden}
+.desk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 51%}
+.name{position:absolute;left:var(--edge);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+h1{font-weight:800;font-size:clamp(44px,6.2vw,112px);line-height:1;letter-spacing:-.035em;margin-left:-.05em}
+.name p{font-size:clamp(16px,1.62vw,28px);line-height:1.36;margin-top:.85em}
+.go{display:flex;align-items:center;gap:1.5em;margin-top:1.9em;font-size:clamp(15px,1.2vw,19px)}
+.go a{color:#fff}
+.go a:first-child{background:#fff;color:#10203c;font-weight:800;text-decoration:none;padding:.72em 1.15em;border-radius:4px}
+.go a:first-child:hover{background:#dfe6f5}
+
+main{padding:0 var(--edge);max-width:1520px}
+section{display:grid;grid-template-columns:4fr 8fr;column-gap:4vw;border-top:1px solid var(--line);padding:56px 0 64px}
+section:first-child{border-top:0;display:block;padding:72px 0 76px}
+h2{font-weight:800;font-size:28px;line-height:1.18;letter-spacing:-.018em}
+section p+p,section p+pre,pre+p,table+p,picture+p{margin-top:1em}
+.lead{font-size:clamp(23px,2.45vw,36px);line-height:1.32;letter-spacing:-.012em;max-width:27em}
+.lead+p{max-width:40em;color:var(--soft);margin-top:1.3em}
+section>div{max-width:820px;min-width:0}
+section>div>p{max-width:40em}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;vertical-align:top;font-weight:400;padding:14px 22px 14px 0;border-bottom:1px solid var(--line)}
+tr:first-child>*{padding-top:3px}
+tr:last-child>*{border-bottom:0}
+td:last-child{padding-right:0}
+.day td:first-child{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;width:9.6em}
+.day td:first-child span{display:block;font-weight:400;color:var(--soft);font-size:16px}
+.day th,dt{font-weight:800}
+.day th{width:9.6em}
+.needs td:nth-child(2){color:var(--soft);width:7em}
+.needs th{font-weight:800;width:11.5em}
+dl{display:grid;row-gap:22px}
+dd{max-width:40em;margin-top:2px}
+picture img{width:100%;height:auto;display:block}
+.post{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;padding:0}
+.post img{width:100%;height:auto;display:block}
+.post+p{margin-top:1.4em}
+blockquote{margin-top:1em;padding-left:20px;border-left:2px solid var(--line);max-width:40em}
+blockquote+p{margin-top:1.2em}
+.posts th{font-weight:800;width:11.5em}
+.posts img{height:24px;width:32px;object-fit:contain;object-position:0 50%;vertical-align:-5px;margin-right:10px}
+pre{background:var(--code);padding:20px 22px;border-radius:4px;overflow-x:auto;font-size:15px;line-height:1.7}
+pre code{font-size:inherit}
+.more{margin-top:44px}
+footer{border-top:1px solid var(--line);margin:0 var(--edge);padding:28px 0 56px;color:var(--soft);font-size:16px;max-width:calc(1520px - 2*var(--edge))}
+footer p{max-width:46em}footer p+p{margin-top:.6em}
+
+@media (max-width:900px){section{display:block;padding:44px 0 50px}h2{margin-bottom:22px;font-size:26px}}
+@media (max-width:760px){
+ body{font-size:17px}
+ .desk{height:min(149.5vw,760px)}
+ .desk img{object-position:50% 100%}
+ .name{bottom:auto;top:min(9vw,48px);display:block}
+ h1{font-size:min(15.5vw,88px)}
+ .name p{font-size:clamp(17px,4.7vw,24px)}
+ .go{font-size:16px;margin-top:1.5em}
+ section:first-child{padding:44px 0 48px}
+ .wide{display:none}
+ .day tr,.needs tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+ .day tr:last-child,.needs tr:last-child{border-bottom:0}
+ .day td,.day th,.needs td,.needs th,.day td:first-child{display:block;width:auto;padding:0;border:0}
+ .day td:first-child span{display:inline;margin-left:.4em}
+ .needs th,.needs td:nth-child(2){display:inline;width:auto}
+ .needs td:nth-child(2){margin-left:.5em}
+ .post{grid-template-columns:repeat(2,1fr);gap:8px}
+ .posts th{width:9.5em}
+ pre{margin-left:calc(-1*var(--edge));margin-right:calc(-1*var(--edge));border-radius:0;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<header class="desk">
+<picture><source media="(max-width:760px)" srcset="assets/desk-phone.webp"><img src="assets/desk.webp" alt="" width="1536" height="1024" fetchpriority="high"></picture>
+<div class="name">
+<h1>Nightdesk</h1>
+<p>Plans, writes and makes<br>your social posts.<br>You approve every one.</p>
+<div class="go"><a href="#start">Set it up</a><a href="https://github.com/marketing-desk/nightdesk">See the code</a></div>
+</div>
+</header>
+<main>
+<section>
+<p class="lead">Nightdesk runs social accounts on any subject. Each week it reads what is working right now, writes the posts, looks up every fact in them, and makes the pictures and video.</p>
+<p>Finished posts wait on hold. Nothing goes out until you approve it.</p>
+</section>
+
+<section>
+<h2>A post it made</h2>
+<div>
+<ol class="post">
+<li><img src="assets/post-1.webp" alt="New kitten, toxic plant: high shelf or it goes?" width="640" height="800" loading="lazy"></li>
+<li><img src="assets/post-2.webp" alt="Out of reach only works until the kitten learns to climb." width="640" height="800" loading="lazy"></li>
+<li><img src="assets/post-3.webp" alt="And leaves fall. The floor is never out of reach." width="640" height="800" loading="lazy"></li>
+<li><img src="assets/post-4.webp" alt="A closed room works until somebody leaves the door open once." width="640" height="800" loading="lazy"></li>
+<li><img src="assets/post-5.webp" alt="I'd rehome it. A friend with no pets gets a free plant." width="640" height="800" loading="lazy"></li>
+<li><img src="assets/post-6.webp" alt="Overcautious, or the obvious call?" width="640" height="800" loading="lazy"></li>
+</ol>
+<p>This came from an account described in about 30 lines: who it is for, one show and two topics. Nightdesk chose the situation, wrote the six slides, made each photo and set the words. The caption it wrote:</p>
+<blockquote>Out of reach is a theory, and kittens test theories. I'd give the plant away. Not sure if yours is toxic to cats? Ask your vet before you decide.</blockquote>
+<p>See <a href="https://github.com/marketing-desk/nightdesk/blob/main/examples/houseplants.yaml">the account file</a>.</p>
+</div>
+</section>
+
+<section>
+<h2>A week at the desk</h2>
+<div>
+<table class="day">
+<tr><td>05:30 <span>every day</span></td><th scope="row">Results</th><td>Reads back what you approved and how live posts are doing. Pauses an account that is in trouble.</td></tr>
+<tr><td>Thursday</td><th scope="row">Writer</th><td>Drafts next week's posts for each show.</td></tr>
+<tr><td>Same run</td><th scope="row">Critic</th><td>Refuses weak or copied drafts. A refused draft is rewritten, twice at most.</td></tr>
+<tr><td>Same run</td><th scope="row">Fact checker</th><td>Looks up every claim on the web and keeps the page it found.</td></tr>
+<tr><td>Every day</td><th scope="row">Director</th><td>Turns the coming week's drafts into exact shots, and the pictures and video are made.</td></tr>
+<tr><td>Every day</td><th scope="row">Checker</th><td>Looks at every picture and at frames from every clip, and refuses what looks fake.</td></tr>
+<tr><td>When it suits you</td><th scope="row">You</th><td>Look at each finished post and its caption, then approve it or turn it down.</td></tr>
+<tr><td>Every two weeks</td><th scope="row">Topic review</th><td>Gives the topics that did well more of the posts to come.</td></tr>
+</table>
+</div>
+</section>
+
+<section>
+<h2>What the code guarantees</h2>
+<div>
+<dl>
+<div><dt>Nothing goes out without your yes</dt><dd>Every post waits on hold, and what you approve cannot change afterwards.</dd></div>
+<div><dt>Facts are looked up</dt><dd>Each claim needs a source that was really found. A post with a wrong or unsupported one is never made or sent.</dd></div>
+<div><dt>An idea is used once</dt><dd>On any of your accounts.</dd></div>
+<div><dt>Video has a spending cap</dt><dd>For each post and for each week, with retries included.</dd></div>
+<div><dt>An account in trouble pauses itself</dt><dd>When posts fail to go out or views collapse, it stops, emails you, and waits for you to start it again.</dd></div>
+</dl>
+</div>
+</section>
+
+<section>
+<h2>Where it posts</h2>
+<div>
+<table class="posts">
+<tr><th scope="row"><img src="assets/tiktok.svg" alt="">TikTok</th><td>Videos and photo sets</td></tr>
+<tr><th scope="row"><img src="assets/instagram.svg" alt="">Instagram</th><td>Videos and photo sets</td></tr>
+<tr><th scope="row"><img src="assets/youtube.svg" alt="">YouTube</th><td>Videos, as Shorts</td></tr>
+<tr><th scope="row"><img src="assets/pinterest.png" alt="">Pinterest</th><td>Pins that link to your site</td></tr>
+</table>
+<p>A post made for one platform can follow on another a day or more later.</p>
+</div>
+</section>
+
+<section>
+<h2>How it works</h2>
+<div>
+<picture class="wide"><source media="(prefers-color-scheme:dark)" srcset="assets/agents-dark.svg"><img src="assets/agents-light.svg" loading="lazy" alt="You sit at the top. Plain code runs every step. The Writer, Critic and Fact checker plan the week; the Director, Checker and Cover picker make each post; code puts it on hold; you approve it; code collects its results and feeds them back to the Writer."></picture>
+<p>Six agents do the weekly work, and plain code is in charge of all of them. It hands each agent one job, checks what comes back and keeps the only memory. The agents never talk to each other.</p>
+<p><a href="https://github.com/marketing-desk/nightdesk/blob/main/docs/agents.md">What each one does</a></p>
+</div>
+</section>
+
+<section id="start">
+<h2>Set it up</h2>
+<div>
+<p>These commands write a week of posts for the example account. The posts land in <code>outbox/houseplants/</code> for you to read, and nothing can be sent until you connect an account.</p>
+<pre tabindex="0"><code>git clone https://github.com/marketing-desk/nightdesk
+cd nightdesk
+uv sync
+uv run desk init examples/houseplants.yaml
+uv run desk signals examples/houseplants.yaml
+uv run desk plan examples/houseplants.yaml
+uv run desk calendar examples/houseplants.yaml</code></pre>
+<p>Then <a href="https://github.com/marketing-desk/nightdesk/blob/main/docs/accounts.md">describe your own account</a>, and read <a href="https://github.com/marketing-desk/nightdesk/blob/main/docs/posting.md">Posting</a> before you go live.</p>
+<table class="needs more">
+<tr><th scope="row">uv</th><td>Required</td><td>Installs Python and everything else</td></tr>
+<tr><th scope="row">Claude Code</th><td>Required</td><td>Signed in; runs every agent</td></tr>
+<tr><th scope="row">Codex</th><td>Optional</td><td>Signed in with ChatGPT; makes the pictures</td></tr>
+<tr><th scope="row">Higgsfield</th><td>Optional</td><td>Makes the video</td></tr>
+<tr><th scope="row">Zernio</th><td>Optional</td><td>Holds posts for your approval, then posts them</td></tr>
+<tr><th scope="row">A machine that stays on</th><td>Optional</td><td>Runs the desk every day</td></tr>
+</table>
+</div>
+</section>
+</main>
+<footer>
+<p>Alpha. Planning, fact checking, pictures and video work today. Posting is built and tested against a stand-in for Zernio, and has not yet posted to a live account.</p>
+<p>Free for noncommercial use, under the <a href="https://github.com/marketing-desk/nightdesk/blob/main/LICENSE.md">PolyForm Noncommercial License</a>. To use it for a business, <a href="https://github.com/marketing-desk/nightdesk/issues">ask first</a>.</p>
+<p>From <a href="https://github.com/marketing-desk">Marketing Desk</a>, which also makes <a href="https://publicist.vercel.app">Pressdesk</a> for press campaigns.</p>
+</footer>
+</body>
+</html>
