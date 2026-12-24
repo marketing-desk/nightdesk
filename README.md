@@ -87,3 +87,7 @@ These are enforced in code and tested, not only asked for in a prompt.
 ## Status
 
 Alpha. Planning, fact checking, pictures and video work today. Posting is built and tested against a stand-in for Zernio, and has not yet posted to a live account.
+
+## Licence
+
+Free for any noncommercial use, under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Running a business's accounts with it is commercial use. For that, [open an issue](https://github.com/chasewhughes/nightdesk/issues) and ask.
