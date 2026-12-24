@@ -1,0 +1,10 @@
+data/
+outbox/
+.env
+__pycache__/
+.venv/
+*.pyc
+.pytest_cache/
+media/
+# your own accounts
+accounts/

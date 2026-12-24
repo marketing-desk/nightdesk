@@ -1,0 +1,12 @@
+[Unit]
+Description=Nightdesk: the daily run (docs/daily-run.md)
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Developer/github/nightdesk
+# No key is set here: ZERNIO_API_KEY is read from .env in the folder above.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/bin/uv run --frozen --no-dev desk daily accounts/my-account.yaml
+Nice=10
+TimeoutStartSec=8h

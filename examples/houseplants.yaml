@@ -1,0 +1,31 @@
+# The smallest account file: no brand, no website, no trend data. Copy it to accounts/ and change every line.
+name: houseplants
+timezone: America/New_York
+audience: People in the US with a few houseplants at home who keep losing one and do not know why
+
+shows:
+  leaf-it-alone:
+    title: Leaf It Alone
+    about: >
+      A presenter puts one everyday houseplant problem to viewers, says what she would do and lets them argue about it.
+    voice: >
+      A dry, practical neighbour who is good with plants. Takes a side. Never talks down.
+    accounts: {tiktok: leafitalone, instagram: leafitalone, youtube: leafitalone}
+    lead: tiktok
+    follow:
+      instagram: {days: 1, time: "12:30"}
+      youtube: {days: 1, time: "15:00"}       # the videos only, as Shorts
+    week:
+      - {day: mon, time: "19:30", format: talking_clip}
+      - {day: wed, time: "19:30", format: photo_set}
+      - {day: fri, time: "19:30", format: talking_clip}
+    # A presenter is needed before any talking clip can be made: portrait, reference, looks, voice and room, as in tests/account.yaml.
+    pillars:
+      what-went-wrong:
+        title: What went wrong
+        share: 0.6
+        about: One sick or dying plant, the usual advice that makes it worse, and what to do instead.
+      house-rules:
+        title: House rules
+        share: 0.4
+        about: One small argument about living with plants, with a side taken, that splits the comments.

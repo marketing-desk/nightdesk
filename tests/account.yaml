@@ -1,0 +1,136 @@
+# A made-up account that uses every setting. The tests read it, and it shows what each part of an account file looks like.
+# examples/houseplants.yaml is the smallest file that works.
+name: acme
+site: https://acme.example
+timezone: America/New_York
+audience: People in the US planning a dinner party or a family gathering at home
+
+brand: "Acme, which helps people invite guests to a dinner and keep track of who is coming"
+brand_facts:
+  - Invitations go out by text or email, and guests reply from a link without an account
+  - Replies fill in a guest list with a count of who is coming
+  - It does NOT offer recipes, shopping lists or seating charts
+
+# How many ideas are written for each slot before one is chosen. 1 means the writer works alone.
+plan:
+  candidates: 1
+  choose_by: grader     # or picker; only read when candidates is above 1
+
+# The machine that makes pictures and video, reached over ssh.
+produce:
+  host: you@media-machine
+  hostname: media-machine       # on the machine with this name the work is done directly, without ssh
+  folder: nightdesk-media
+  # The video model, and the most credits one post may spend, retries included.
+  # width: the finished video is scaled to this. pitch_semitones: how far a clip's voice may sit from the show's usual pitch.
+  video: {model: seedance_2_6, resolution: 720p, credits_per_post: 300, retries: 1, width: 1080, pitch_semitones: 2.0}
+
+daily:
+  plan_from: thu              # from this day on, next week's posts are written if they are not yet
+  make_days: 7                # pictures and video are made for posts this many days ahead
+  video_credits_per_week: 0   # the most the daily run may spend on video from Monday to Sunday; 0 = it makes no video
+
+# Alerts are emailed through Resend, to the one address in ALERT_EMAIL_TO in the .env file.
+# RESEND_API_KEY is read from .env too, or from key_file.
+alerts:
+  from: Nightdesk <alerts@acme.example>
+
+# How pillar shares may move at each two-weekly review.
+mix:
+  max_share: 0.40
+  min_share: 0.10
+  trial_share: 0.20
+  max_step: 0.10
+  min_posts: 6
+  window_days: 28
+  max_trials: 2
+
+rules:
+  brand_every: 5          # at most one post in this many names the brand, per show
+  minutes_apart: 60       # between any two posts, on any account
+  repost_after_days: 7    # before the brand account may repost a themed post
+
+# Themes in the trend data that this account must not use.
+never_themes: [90, 91]
+
+shows:
+  party-questions:
+    title: Party Questions
+    kind: themed
+    about: >
+      A presenter puts one question about hosting to viewers and lets them argue it out in the comments.
+    voice: >
+      A friend who has hosted too many dinners. Dry, quick, takes a side and invites disagreement.
+    accounts: {tiktok: partyquestions, instagram: partyquestions}
+    presenter:
+      portrait: ~/pictures/presenter.png
+      reference: 00000000-0000-0000-0000-000000000001    # the same portrait's id at Higgsfield
+      scene: 00000000-0000-0000-0000-000000000002        # the presenter in the room, made by `desk scene`
+      looks: A man of about 60, bald, grey beard, round glasses, a navy work shirt.
+      voice: A man of about 60 with a warm, slow voice. Even and unhurried.
+      room: A plain kitchen with a long wooden table. Behind him, a white wall, two open shelves of plain bowls and a window on the left. Nothing in the room carries a label or print.
+    lead: tiktok
+    follow:
+      instagram: {days: 1, time: "12:30"}
+    week:
+      - {day: mon, time: "19:30", format: talking_clip}
+      - {day: tue, time: "20:00", format: photo_set}
+      - {day: wed, time: "19:30", format: talking_clip}
+      - {day: thu, time: "20:00", format: photo_set}
+      - {day: sun, time: "12:00", format: talking_clip}
+    pillars:
+      guest-questions:
+        title: Guest questions
+        share: 0.40
+        about: One "do you have to invite" or "is it rude to" question, with a side taken.
+        themes: [1, 2]
+      invitations:
+        title: Invitations
+        share: 0.30
+        about: Wording and timing for invitations.
+        themes: [3]
+        brand: ok
+      what-to-do-when:
+        title: What to do and when
+        share: 0.20
+        about: One clear step to do before the day.
+        themes: [4]
+      party-tools:
+        title: Chores done by a tool
+        share: 0.10
+        about: One chore shown being done in Acme, only with what the brand facts say it can do.
+        themes: [5]
+        brand: always
+
+  acme-pins:
+    title: Acme on Pinterest
+    kind: brand
+    about: Idea pins people search for while planning, each linking to a page on the site.
+    voice: Plain and useful. Names the idea exactly.
+    accounts: {pinterest: acme}
+    lead: pinterest
+    brand_account: true     # every pin links to the site, so the one-in-five rule does not apply
+    week:
+      - {day: daily, time: "20:00", format: pin}
+      - {day: daily, time: "09:30", format: pin}
+    pillars:
+      table-colours:
+        title: Table colours
+        share: 0.40
+        about: A named palette of five or six colours shown on a real-looking table.
+        board: Table colour palettes
+        link_path: /
+      invitation-wording:
+        title: Invitation wording
+        share: 0.35
+        about: Exact wording for one tricky invitation.
+        board: Invitation wording
+        link_path: /wording/
+        themes: [3]
+      checklists:
+        title: Checklists
+        share: 0.25
+        about: A short checklist for one stage of planning.
+        board: Party checklists
+        link_path: /
+        themes: [4]

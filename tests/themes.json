@@ -1,0 +1,248 @@
+{
+ "niche": "made-up",
+ "as_of": "2026-12-20",
+ "themes": [
+  {
+   "id": 1,
+   "theme": "Who gets a plus one",
+   "definition": "The post asks whether a guest may bring somebody.",
+   "strength": "strong",
+   "market": "target",
+   "accounts": 6,
+   "breakout_accounts": 4,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 4,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": [
+    "A host asks if a new boyfriend counts as family."
+   ]
+  },
+  {
+   "id": 2,
+   "theme": "Guests who never reply",
+   "definition": "The post is about chasing an answer.",
+   "strength": "strong",
+   "market": "target",
+   "accounts": 6,
+   "breakout_accounts": 4,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 4,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": [
+    "A host reads out the excuses she was sent."
+   ]
+  },
+  {
+   "id": 3,
+   "theme": "Invitation wording",
+   "definition": "The post gives exact words for one awkward invitation.",
+   "strength": "strong",
+   "market": "target",
+   "accounts": 6,
+   "breakout_accounts": 4,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 4,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": [
+    "Three ways to say no children."
+   ]
+  },
+  {
+   "id": 4,
+   "theme": "The week before",
+   "definition": "The post is a short list of what to do in the last days.",
+   "strength": "strong",
+   "market": "target",
+   "accounts": 6,
+   "breakout_accounts": 4,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 4,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": [
+    "A host cooks one dish a day and freezes it."
+   ]
+  },
+  {
+   "id": 5,
+   "theme": "Counting heads",
+   "definition": "The post shows a way to keep count of who is coming.",
+   "strength": "some",
+   "market": "target",
+   "accounts": 6,
+   "breakout_accounts": 4,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 4,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": [
+    "A paper list on the fridge."
+   ]
+  },
+  {
+   "id": 6,
+   "theme": "Table disasters",
+   "definition": "The post tells of one thing that went wrong at the table.",
+   "strength": "strong",
+   "market": "target",
+   "accounts": 8,
+   "breakout_accounts": 6,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 6,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": [
+    "The cake arrives with the wrong name."
+   ]
+  },
+  {
+   "id": 7,
+   "theme": "Leaving early",
+   "definition": "The post asks when it is fine to go home.",
+   "strength": "some",
+   "market": "target",
+   "accounts": 5,
+   "breakout_accounts": 3,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 3,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": [
+    "A guest leaves before dessert."
+   ]
+  },
+  {
+   "id": 8,
+   "theme": "Restaurant reviews",
+   "definition": "The post reviews a restaurant.",
+   "strength": "strong",
+   "market": "target",
+   "accounts": 11,
+   "breakout_accounts": 9,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 9,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "weak",
+   "examples": []
+  },
+  {
+   "id": 9,
+   "theme": "Catering as a trade",
+   "definition": "The post is for people who cater for a living.",
+   "strength": "strong",
+   "market": "trade",
+   "accounts": 11,
+   "breakout_accounts": 9,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 9,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": []
+  },
+  {
+   "id": 10,
+   "theme": "Seen once",
+   "definition": "Only one account had a hit with this.",
+   "strength": "thin",
+   "market": "target",
+   "accounts": 3,
+   "breakout_accounts": 1,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 1,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": []
+  },
+  {
+   "id": 90,
+   "theme": "The host's own marriage",
+   "definition": "A personal story a presenter cannot tell.",
+   "strength": "strong",
+   "market": "target",
+   "accounts": 11,
+   "breakout_accounts": 9,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 9,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": []
+  },
+  {
+   "id": 91,
+   "theme": "The host's own children",
+   "definition": "A personal story a presenter cannot tell.",
+   "strength": "strong",
+   "market": "target",
+   "accounts": 11,
+   "breakout_accounts": 9,
+   "median_times_normal": 6.0,
+   "platforms": {
+    "tiktok": {
+     "posts": 6,
+     "breakouts": 9,
+     "median_times_normal": 6.0
+    }
+   },
+   "fit": "strong",
+   "examples": []
+  }
+ ]
+}

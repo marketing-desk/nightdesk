@@ -1,0 +1,17 @@
+# Making the media
+
+`desk produce` makes a kept draft's media in `media/<set>/<week>/<post>/`. Nothing is generated on this machine: the account file names the machine that does it (`produce.host`).
+
+1. **Director.** A model call turns the draft into exact shot or clip instructions (`prompts/director`). Code rules refuse instructions that change the script, put a person in a still, ask for blurred writing or use a banned style word; the director gets one second chance.
+2. **Stills.** The remote machine generates each picture with ChatGPT image generation through the Codex sign-in (`remote/gen.py`). No credits.
+3. **Checker.** A model call looks at every picture (`prompts/checker`): does it pass as a real photo on that platform, is there any lettering, does it show what was asked. A refused picture is made again with the checker's fix, three tries at most.
+4. **Words.** The draft's own words are laid over afterwards as real text (`remote/render.py`). No model draws a letter. PNG output keeps the generator's origin data.
+5. **Video.** For a talking clip, each clip is made by Seedance through the Higgsfield connector from one picture: the presenter standing in her room (`presenter.scene`, made once by `desk scene` from her approved portrait; without it the bare portrait, `presenter.reference`, is used and the room changes from clip to clip). The director writes the room in the account file's exact words in every clip, and code refuses instructions that change them.
+   `remote/edit.py` listens to each clip, joins them, scales the result to 1080 wide and burns in captions timed to the words really said. Each clip then has three checks: the words heard against the script (code), three frames (the checker, by majority of up to three looks, because one look flips on borderline frames), and the voice (code: a clip more than 2 semitones from the show's usual pitch is refused, since the video model invents the voice anew each time). A failed clip is made once more.
+6. **Cutaways.** The director also writes one still for each join between clips: what she is working on, seen from where she stands. It is generated and checked like any still and shown for about a second and a half across the join while her voice carries on, so the jump is not seen. A cutaway the checker refuses is left out; that join is then a plain cut.
+7. **Cover.** The editor offers six frames from the first clip; a model picks the one with her eyes open and mouth nearly closed, and the hook is laid below her face.
+8. **Spending cap.** `produce.video.credits_per_post` (300) is the most one post may spend, retries included. The run quotes the price first and refuses to start above the cap. Spending is saved per post, so the cap holds across runs. At 720p a 22-second post costs about 154 credits if every clip passes first time; `--reuse-clips` checks and joins clips already made without paying again; add `--credit-cap 1` to be sure a clip that fails a check is not paid for again in that run.
+
+A post with any picture or clip still refused is not recorded as finished. A next-day copy on another platform uses the first post's media.
+
+Needs on the remote machine: `codex` signed in, Python with Pillow, and the fonts in `remote/render.py`. The video tools install themselves into `<folder>/tools/venv` on first use. The Higgsfield connector must be connected in Claude Code on the machine that runs `desk`.
